@@ -61,14 +61,14 @@ export default function Navbar() {
         <div className="relative flex items-start gap-1 m-0 p-0 shrink-0 z-50">
           <a
             id="mlh-trust-badge"
-            href="https://mlh.io/na?utm_source=na-hackathon&utm_medium=TrustBadge&utm_campaign=2026-season&utm_content=white"
+            href="https://mlh.io/na?utm_source=na-hackathon&utm_medium=TrustBadge&utm_campaign=2027-season&utm_content=white"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Major League Hacking 2026 Hackathon Season"
+            aria-label="Major League Hacking 2027 Hackathon Season"
             className={`mt-0 shrink-0 w-[clamp(22px,7vw,96px)]`}
           >
             <img
-              src="https://s3.amazonaws.com/logged-assets/trust-badge/2026/mlh-trust-badge-2026-white.svg"
+              src="https://logged-assets.s3.amazonaws.com/trust-badge/2027/mlh-trust-badge-2027-white.svg"
               alt="MLH Trust Badge"
               className="w-full h-auto"
             />
@@ -88,7 +88,7 @@ export default function Navbar() {
         </div>
 
         {/* DESKTOP NAV (visible ≥ 400px) */}
-        <div className="hidden min-[400px]:flex flex-1 min-w-0 justify-center items-start mt-[clamp(20px,4.62vw,67px)] z-10">
+        <div className="hidden md:flex flex-1 min-w-0 justify-center items-start mt-[clamp(20px,4.62vw,67px)] z-10">
           <div className="relative flex items-center justify-center w-[clamp(400px,67vw,974px)] max-w-full">
               
               {/* Yellow navline — sits right behind words */}
@@ -170,7 +170,7 @@ export default function Navbar() {
           </div>
 
           {/* HAMBURGER (visible < 400px) */}
-          <div className="block min-[400px]:hidden mt-[3vw]">
+          <div className="block md:hidden mt-[3vw]">
             <button
               aria-label="Open menu"
               aria-expanded={open}
@@ -190,7 +190,7 @@ export default function Navbar() {
 
       {open && (
         <div 
-          className="fixed inset-0 z-40 bg-transparent min-[400px]:hidden"
+          className="fixed inset-0 z-40 bg-transparent md:hidden"
           onClick={() => setOpen(false)} 
         />
       )}
@@ -198,7 +198,7 @@ export default function Navbar() {
       <div
         id="mobile-menu"
         onClick={() => setOpen(false)}
-        className={`min-[400px]:hidden fixed top-[clamp(56px,10vw,72px)] left-0 right-0 z-50 ${
+        className={`md:hidden fixed top-[clamp(56px,10vw,72px)] left-0 right-0 z-50 ${
           open ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         } transition-opacity duration-200`}
       >

@@ -56,7 +56,7 @@ export default function Navbar() {
         
         {/* LOGOS */}
         <div className="relative flex items-start gap-2 m-0 p-0 shrink-0 z-50">
-          <a
+          {/* <a
             id="mlh-trust-badge"
             href="https://mlh.io/na?utm_source=na-hackathon&utm_medium=TrustBadge&utm_campaign=2026-season&utm_content=white"
             target="_blank"
@@ -69,7 +69,7 @@ export default function Navbar() {
               alt="MLH Trust Badge"
               className="w-full h-auto"
             />
-          </a>
+          </a> */}
             <a href="./" 
             className="mt-[clamp(7px,1.6vw,24px)] shrink-0"
             >
@@ -86,7 +86,7 @@ export default function Navbar() {
         
 
         {/* DESKTOP NAV (visible ≥ 400px) */}
-        <div className="hidden min-[400px]:flex flex-1 min-w-0 justify-center items-start mt-8 sm:mt-12 z-10 z-10">
+        <div className="hidden md:flex flex-1 min-w-0 justify-center items-start mt-8 sm:mt-12 z-10 z-10">
           <div className="relative flex items-center justify-center w-full max-w-[974px]">
               
               {/* Yellow navline — sits right behind words */}
@@ -168,7 +168,7 @@ export default function Navbar() {
           </div>
 
          {/* HAMBURGER (visible < 400px) */}
-          <div className="block min-[400px]:hidden mt-[8vw]">
+          <div className="block md:hidden mt-[8vw]">
             <button
               aria-label="Open menu"
               aria-expanded={open}
@@ -188,7 +188,7 @@ export default function Navbar() {
 
       {open && (
         <div 
-          className="fixed inset-0 z-40 bg-transparent min-[400px]:hidden"
+          className="fixed inset-0 z-40 bg-transparent md:hidden"
           onClick={() => setOpen(false)} 
         />
       )}
@@ -196,7 +196,7 @@ export default function Navbar() {
       <div
         id="mobile-menu"
         onClick={() => setOpen(false)}
-        className={`min-[400px]:hidden fixed top-[clamp(70px,14vw,90px)] left-0 right-0 z-50 ${
+        className={`md:hidden fixed top-[clamp(70px,14vw,90px)] left-0 right-0 z-50 ${
           open ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         } transition-opacity duration-200`}
       >
