@@ -1,0 +1,20 @@
+{
+  "formatVersion": 1,
+  "passTypeIdentifier": "REPLACED_AT_RUNTIME",
+  "teamIdentifier": "REPLACED_AT_RUNTIME",
+  "organizationName": "SheHacks+",
+  "description": "SheHacks 11 Entry Ticket",
+  "serialNumber": "REPLACED_AT_RUNTIME",
+
+  "backgroundColor": "rgb(46, 38, 120)",
+  "foregroundColor": "rgb(255, 255, 255)",
+  "labelColor": "rgb(215, 205, 255)",
+
+  "eventTicket": {
+    "headerFields": [],
+    "primaryFields": [],
+    "secondaryFields": [],
+    "auxiliaryFields": [],
+    "backFields": []
+  }
+}
