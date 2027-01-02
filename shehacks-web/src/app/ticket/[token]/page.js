@@ -76,7 +76,9 @@ export default async function TicketPage({ params }) {
 
 function Shell({ children }) {
   return (
-    <main style={{ minHeight: "100dvh", background: "#14122e", color: "#fff",
+    <main style={{ minHeight: "100dvh",
+      background: "radial-gradient(ellipse 58% 57% at 50% 43%, #C2A0FA 0%, #9772D5 50%, #7F52CA 75%, #6E41B7 100%)",
+      color: "#fff",
       display: "flex", alignItems: "center", justifyContent: "center",
       fontFamily: "system-ui, sans-serif", padding: 28 }}>
       <div style={{ maxWidth: 340, width: "100%", textAlign: "center" }}>

@@ -64,9 +64,9 @@ export async function buildTicketPass(participant, token) {
       organizationName: "SheHacks+",
       description: "SheHacks 11 Entry Ticket",
       serialNumber: participant.id,
-      backgroundColor: "rgb(46, 38, 120)",
+      backgroundColor: "rgb(110, 65, 183)",
       foregroundColor: "rgb(255, 255, 255)",
-      labelColor: "rgb(215, 205, 255)",
+      labelColor: "rgb(226, 214, 252)",
       semantics: {
         eventName: "SheHacks 11",
         venueName: "Western University",
