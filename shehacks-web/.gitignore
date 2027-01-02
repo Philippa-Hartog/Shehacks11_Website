@@ -39,3 +39,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+*.p12
+*.pem
+*.cer
+*.certSigningRequest
+.env.local
+
+*.pkpass
+
+*.pkpass
