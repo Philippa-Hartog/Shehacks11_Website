@@ -68,6 +68,7 @@ const rows = fs.readFileSync(file, "utf8").trim().split(/\r?\n/);
 const header = splitRow(rows.shift()).map((h) => h.toLowerCase());
 const emailIdx = header.findIndex((h) => h.includes("email"));
 const nameIdx = header.findIndex((h) => h.includes("name"));
+const typeIdx = header.findIndex((h) => h.includes("type") || h.includes("role"));
 
 if (emailIdx === -1) {
   console.error(`No "email" column found. Header was: ${header.join(", ")}`);
@@ -77,7 +78,7 @@ if (emailIdx === -1) {
 const seen = new Set();
 let issued = 0, skipped = 0;
 
-console.log("name,email,ticket_id,ticket_url");
+console.log("name,email,type,ticket_id,ticket_url");
 
 for (const row of rows) {
   if (!row.trim()) continue;
@@ -90,9 +91,12 @@ for (const row of rows) {
   seen.add(email);
 
   const id = crypto.randomBytes(6).toString("hex");
-  const token = createTicketToken({ id, name: name || email.split("@")[0], email });
+  const type = typeIdx === -1 ? "Hacker" : (cells[typeIdx] || "Hacker");
+  const token = createTicketToken({
+    id, name: name || email.split("@")[0], email, type,
+  });
 
-  console.log(`"${name}",${email},${id},${BASE}/ticket/${token}`);
+  console.log(`"${name}",${email},${type},${id},${BASE}/ticket/${token}`);
   issued++;
 }
 

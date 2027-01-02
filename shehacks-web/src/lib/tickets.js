@@ -31,17 +31,19 @@ function sign(payloadB64) {
 }
 
 /**
- * @param {{id: string, name: string, email: string}} participant
+ * @param {{id: string, name: string, email: string, type?: string}} participant
  * @returns {string} the token to embed in the QR code
  */
-export function createTicketToken({ id, name, email }) {
+export function createTicketToken({ id, name, email, type }) {
   if (!id || !name) throw new Error("id and name are required");
-  const payloadB64 = b64url(JSON.stringify({ i: id, n: name, e: email || "" }));
+  const payloadB64 = b64url(
+    JSON.stringify({ i: id, n: name, e: email || "", t: type || "Hacker" })
+  );
   return `${payloadB64}.${sign(payloadB64)}`;
 }
 
 /**
- * @returns {{ok: true, participant: {id,name,email}} | {ok: false, reason: string}}
+ * @returns {{ok: true, participant: {id,name,email,type}} | {ok: false, reason: string}}
  */
 export function verifyTicketToken(token) {
   if (typeof token !== "string" || !token.includes(".")) {
@@ -58,8 +60,11 @@ export function verifyTicketToken(token) {
   }
 
   try {
-    const { i, n, e } = JSON.parse(Buffer.from(payloadB64, "base64url").toString());
-    return { ok: true, participant: { id: i, name: n, email: e } };
+    const { i, n, e, t } = JSON.parse(
+      Buffer.from(payloadB64, "base64url").toString()
+    );
+    // `t` is absent on tokens made before ticket types existed.
+    return { ok: true, participant: { id: i, name: n, email: e, type: t || "Hacker" } };
   } catch {
     return { ok: false, reason: "malformed" };
   }

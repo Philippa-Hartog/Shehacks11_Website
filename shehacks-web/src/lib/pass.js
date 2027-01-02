@@ -11,7 +11,6 @@ const ASSET_FILES = [
   "primaryLogo.png", "primaryLogo@2x.png", "primaryLogo@3x.png",
   "secondaryLogo.png", "secondaryLogo@2x.png", "secondaryLogo@3x.png",
   "background.png", "background@2x.png", "background@3x.png",
-  "thumbnail.png", "thumbnail@2x.png", "thumbnail@3x.png",
 ];
 
 function pem(envVar) {
@@ -69,6 +68,9 @@ export async function buildTicketPass(participant, token) {
       labelColor: "rgb(226, 214, 252)",
       semantics: {
         eventName: "SheHacks 11",
+        eventType: "PKEventTypeGeneric",
+        eventStartDate: "2027-01-08T09:00:00-05:00",
+        eventEndDate: "2027-01-10T17:00:00-05:00",
         venueName: "Western University",
         venueLocation: { latitude: 43.0096, longitude: -81.2737 },
       },
@@ -77,10 +79,11 @@ export async function buildTicketPass(participant, token) {
 
   pass.type = "eventTicket";
 
+  // Top right, beside the logo. The logo already says SheHacks 11.
   pass.headerFields.push({
-    key: "event",
-    label: "EVENT",
-    value: "SheHacks 11",
+    key: "date",
+    label: "DATE",
+    value: "Jan 8–10, 2027",
   });
 
   pass.primaryFields.push({
@@ -89,16 +92,16 @@ export async function buildTicketPass(participant, token) {
     value: participant.name,
   });
 
-  pass.secondaryFields.push(
-    { key: "email", label: "EMAIL", value: participant.email || "—" },
-    { key: "date", label: "DATE", value: "Jan 8–10, 2027" }
-  );
-
-  pass.auxiliaryFields.push({
-    key: "venue",
-    label: "VENUE",
-    value: "Western University",
+  pass.secondaryFields.push({
+    key: "email",
+    label: "EMAIL",
+    value: participant.email || "—",
   });
+
+  pass.auxiliaryFields.push(
+    { key: "venue", label: "VENUE", value: "Western University" },
+    { key: "type", label: "TYPE", value: participant.type || "Hacker" }
+  );
 
   pass.backFields.push(
     { key: "ticket-id", label: "Ticket ID", value: participant.id },
@@ -115,13 +118,11 @@ export async function buildTicketPass(participant, token) {
     }
   );
 
-
   // Wallet draws the QR itself — never ship a barcode as an image.
   pass.setBarcodes({
     message: `${baseUrl}/t/${token}`,
     format: "PKBarcodeFormatQR",
     messageEncoding: "iso-8859-1",
-    altText: participant.id,
   });
 
   return pass.getAsBuffer();
